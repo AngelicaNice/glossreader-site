@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a2437">
-  <title>GlossReader: тренажёр активного словаря в Claude</title>
+  <title>GlossReader: тренажёр активного словаря в Claude (MCP)</title>
   <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/literata-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=2026-11-12b">
@@ -25,13 +25,17 @@
       <a href="support.html">Поддержка</a>
     </nav>
       <div class="page-head">
-      <h1>Тренажёр активного словаря</h1>
-      <p class="lead">Многие слова из «Знаю» ты узнаёшь в книге, но сама в речи не употребляешь. Тренажёр выясняет, какие именно, и помогает перевести их в актив. Занятие идёт в чате с Claude: Claude придумывает предложения и проверяет ответы, а GlossReader выбирает слова из твоих списков и ведёт журнал.</p>
+      <h1>Тренажёр активного словаря в Claude (MCP)</h1>
+      <p class="lead">Многие слова из «Знаю» ты узнаёшь в книге, но сама в речи не употребляешь. Тренажёр выясняет, какие именно, и помогает перевести их в актив. Занятие идёт в чате с Claude: Claude придумывает предложения и проверяет ответы, а GlossReader выбирает слова из твоих списков и ведёт журнал. К Claude GlossReader подключается как MCP-сервер.</p>
       </div>
     </div>
   </header>
 
   <main class="prose">
+    <h2>Что такое MCP</h2>
+    <p>MCP (Model Context Protocol) — открытый способ подключать к Claude программы на своём компьютере. Подключённая программа называется MCP-сервером: Claude сам её запускает и пользуется её инструментами прямо в чате.</p>
+    <p>GlossReader умеет работать таким сервером. Если запустить его с флагом <code>--mcp</code>, окно не откроется: программа только отвечает Claude. Она даёт ему четыре инструмента: выбрать слова для занятия, записать ответ, показать статистику и историю одного слова. Подключается это один раз, через файл настроек Claude, — шаги ниже.</p>
+
     <h2>Что нужно</h2>
     <ul>
       <li><strong>GlossReader 2.0.58 или новее на Mac</strong>, в папке «Программы». Скачать — на странице <a href="guide.html">«Как поставить»</a>.</li>
@@ -40,7 +44,7 @@
     </ul>
     <p class="fine">Для Windows тренажёр пока не проверен. Ключ API не нужен: нейросеть здесь — сам Claude.</p>
 
-    <h2>Подключение</h2>
+    <h2>Подключение MCP-сервера</h2>
     <div class="steps">
       <article class="step"><p><strong class="n">1</strong> В GlossReader открой Настройки → «Синхронизация с iPad» и нажми «Синхронизировать сейчас». Слова запишутся в iCloud Drive → папка GlossReader. Если iCloud Drive выключен, нажми «Выбрать другую папку» и укажи любую папку на Mac. Если macOS спросит доступ к папке, разреши.</p></article>
       <article class="step"><p><strong class="n">2</strong> В приложении Claude открой Настройки (Settings) → раздел «Разработчик» (Developer) и нажми «Edit Config». Finder покажет файл <code>claude_desktop_config.json</code>. Открой его в TextEdit (правый клик → «Открыть в программе»).</p></article>
@@ -104,6 +108,7 @@
         <ul>
           <li><a href="guide.html">Как поставить</a></li>
           <li><a href="notes.html">Что нового</a></li>
+          <li><a href="trainer.html">Тренажёр в Claude (MCP)</a></li>
           <li><a href="support.html">Поддержка</a></li>
           <li><a href="data.html">Данные и лицензии</a></li>
           <li><a href="privacy.html">Политика конфиденциальности</a></li>
