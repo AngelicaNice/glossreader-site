@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2437">
+  <title>GlossReader: тренажёр активного словаря в Claude</title>
+  <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2026-11-12b">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <header class="top">
+    <div class="wide">
+    <nav class="nav" aria-label="Разделы">
+      <a class="brand" href="index.html"><img src="icon-192.png" alt="" width="34" height="34">GlossReader</a>
+      <a href="index.html#features">Возможности</a>
+      <a href="index.html#languages">Другие языки</a>
+      <a href="guide.html">Как поставить</a>
+      <a href="notes.html">Что нового</a>
+      <a href="support.html">Поддержка</a>
+    </nav>
+      <div class="page-head">
+      <h1>Тренажёр активного словаря</h1>
+      <p class="lead">Многие слова из «Знаю» ты узнаёшь в книге, но сама в речи не употребляешь. Тренажёр выясняет, какие именно, и помогает перевести их в актив. Занятие идёт в чате с Claude: Claude придумывает предложения и проверяет ответы, а GlossReader выбирает слова из твоих списков и ведёт журнал.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="prose">
+    <h2>Что нужно</h2>
+    <ul>
+      <li><strong>GlossReader 2.0.58 или новее на Mac</strong>, в папке «Программы». Скачать — на странице <a href="guide.html">«Как поставить»</a>.</li>
+      <li><strong>Настольное приложение Claude для Mac</strong> с <a href="https://claude.ai/download">claude.ai/download</a>. Claude в браузере и на телефоне подключить тренажёр не может.</li>
+      <li><strong>Файл со словами.</strong> Тренажёр берёт слова из того же файла, через который GlossReader переносит слова на iPhone и iPad. Ниже, в первом шаге, сказано, как его создать.</li>
+    </ul>
+    <p class="fine">Для Windows тренажёр пока не проверен. Ключ API не нужен: нейросеть здесь — сам Claude.</p>
+
+    <h2>Подключение</h2>
+    <div class="steps">
+      <article class="step"><p><strong class="n">1</strong> В GlossReader открой Настройки → «Синхронизация с iPad» и нажми «Синхронизировать сейчас». Слова запишутся в iCloud Drive → папка GlossReader. Если iCloud Drive выключен, нажми «Выбрать другую папку» и укажи любую папку на Mac. Если macOS спросит доступ к папке, разреши.</p></article>
+      <article class="step"><p><strong class="n">2</strong> В приложении Claude открой Настройки (Settings) → раздел «Разработчик» (Developer) и нажми «Edit Config». Finder покажет файл <code>claude_desktop_config.json</code>. Открой его в TextEdit (правый клик → «Открыть в программе»).</p></article>
+      <article class="step"><p><strong class="n">3</strong> Если файл пустой или в нём только <code>{}</code>, замени всё содержимое этим текстом:</p></article>
+    </div>
+<pre><code>{
+  "mcpServers": {
+    "glossreader-trainer": {
+      "command": "/Applications/GlossReader.app/Contents/MacOS/GlossReader",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+    <p>Если в файле уже есть другие настройки и раздел <code>"mcpServers"</code>, добавь внутрь него только запись <code>"glossreader-trainer": { … }</code> и поставь запятую между записями. Если <code>"mcpServers"</code> нет, добавь его целиком перед последней закрывающей скобкой <code>}</code>, а после предыдущей настройки поставь запятую. Сохрани файл (⌘S).</p>
+    <div class="steps">
+      <article class="step"><p><strong class="n">4</strong> Полностью закрой Claude (⌘Q, а не только окно) и открой снова. В Настройки → «Разработчик» должна появиться строка <code>glossreader-trainer</code> со статусом running.</p></article>
+    </div>
+    <p class="fine">GlossReader можно держать открытым одновременно: тренажёр запускается отдельно, без окна, и в базу программы не заходит.</p>
+
+    <h2>Как заниматься</h2>
+    <p>Напиши Claude, например: «Давай потренируемся в GlossReader, режим Проверка». Или нажми «+» у поля ввода и выбери готовый запрос тренажёра. Режимы:</p>
+    <table>
+      <thead>
+        <tr><th>Режим</th><th>Слова</th><th>Задание</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Пропуски</td><td>«Знаю»</td><td>Английское предложение с пропуском и его русский перевод. Быстро отсеивает слова, которые не вспоминаются даже с опорой.</td></tr>
+        <tr><td>Проверка</td><td>«Знаю»</td><td>Перевести русское предложение. Главная проверка: пришло ли нужное слово само.</td></tr>
+        <tr><td>Доучивание</td><td>«Мой словарь»</td><td>Вставить слово в предложение из книги, где оно встретилось, или перевести. Слово повторяется через день, потом через три.</td></tr>
+        <tr><td>Оценка уровня</td><td>—</td><td>Короткие тексты по заданной ситуации. Claude ставит уровень по шкале CEFR (A1–C2) за грамматику, слова, сочетаемость и связность.</td></tr>
+        <tr><td>Отработка</td><td>—</td><td>Тексты на перевод, где много раз нужна грамматика, в которой чаще всего ошибки за последний месяц.</td></tr>
+      </tbody>
+    </table>
+    <p>После каждого ответа Claude показывает разбор и столбик «Ещё можно было так»: другие подходящие слова с пометкой «знаю», «учу» или «новое». Попроси «покажи статистику тренажёра», и увидишь, какая доля слов активна в каждой частотной полосе: топ-1000, топ-5000, топ-20 000 и редкие.</p>
+
+    <h2>Что тренажёр делает и чего не делает</h2>
+    <ul>
+      <li>Другое слово с тем же смыслом — не ошибка. Слово, которое трижды подходило и ни разу не пришло, получает отдельную проверку.</li>
+      <li>Слово, которое тебе только что показали, сутки не засчитывается: это память об экране, а не язык.</li>
+      <li>Имена и самые частые слова (the, have, time) не спрашиваются.</li>
+      <li>Списки слов он не меняет. Если тренажёр советует снять «Знаю» или добавить слово в словарь, сделай это сама в GlossReader.</li>
+      <li>Журнал ответов лежит рядом с файлом слов, в папке <code>trainer</code>. У каждого компьютера свой файл журнала.</li>
+      <li>Сам тренажёр ничего не отправляет в интернет. Слова и твои ответы видит Claude, как любой разговор с ним, и дальше они обрабатываются по <a href="https://www.anthropic.com/legal/privacy">правилам Anthropic</a>.</li>
+    </ul>
+
+    <h2>Если не работает</h2>
+    <div class="cards">
+      <article class="card"><h3>В «Разработчике» ошибка или строки нет</h3><p>Проверь путь в файле: GlossReader должен лежать в «Программах». Проверь запятые и скобки: одна лишняя или пропущенная ломает весь файл. После правки снова полностью закрой Claude.</p></article>
+      <article class="card"><h3>Claude отвечает, что словаря нет</h3><p>Нажми в GlossReader «Синхронизировать сейчас» (шаг 1) и попроси Claude начать заново.</p></article>
+      <article class="card"><h3>Claude не видит тренажёр в чате</h3><p>Напиши прямо: «используй тренажёр GlossReader». Если не помогло, напиши в <a href="support.html">поддержку</a> и приложи снимок экрана Настройки → «Разработчик».</p></article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wide">
+      <div class="foot-grid">
+        <div>
+          <strong>GlossReader</strong>
+          <p>Читалка для изучения иностранных языков. Её делает одна волонтёр.</p>
+        </div>
+        <ul>
+          <li><a href="guide.html">Как поставить</a></li>
+          <li><a href="notes.html">Что нового</a></li>
+          <li><a href="support.html">Поддержка</a></li>
+          <li><a href="data.html">Данные и лицензии</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+        <ul>
+          <li>© Анжела Соменкова</li>
+          <li><a href="mailto:anzhela.somenkova@gmail.com">anzhela.somenkova@gmail.com</a></li>
+          <li><a href="https://t.me/non_player">Telegram: @non_player</a></li>
+        </ul>
+      </div>
+      <div class="foot-base"><span></span><!-- stats-link --></div>
+    </div>
+  </footer>
+</body>
+</html>
