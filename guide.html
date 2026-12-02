@@ -31,6 +31,7 @@
         <a class="btn" href="downloads/GlossReader.dmg" data-goatcounter-click="download-GlossReader.dmg">Скачать для Mac</a>
         <a class="btn secondary" href="downloads/GlossReader-amd64-installer.exe" data-goatcounter-click="download-GlossReader-amd64-installer.exe">Скачать для Windows</a>
         <a class="btn secondary" href="downloads/GlossReader.apk" data-goatcounter-click="download-GlossReader.apk">Скачать для Android</a>
+        <a class="btn secondary" href="#extension">Расширение для Chrome</a>
       </div>
     
       </div>
@@ -73,8 +74,20 @@ xattr -cr /Applications/GlossReaderEspanol.app</pre>
       <article class="step"><p><strong class="n">4</strong> Первый запуск дольше обычных: приложение готовит словари, на медленном телефоне это занимает несколько минут.</p></article>
     </div>
 
+    <h2 id="extension">Расширение для Chrome</h2>
+    <p>На любом английском сайте подсвечивает слова по уровням, как в читалке. Наведи курсор на слово — покажутся перевод, транскрипция и уровень, кнопки «🔊», «Знаю» и «В словарь». Фразовые глаголы и идиомы подчёркнуты пунктиром. Подходит и для Edge, Brave, Arc. В магазине Chrome его пока нет, поэтому ставится вручную, это пара минут.</p>
+    <div class="steps">
+      <article class="step"><p><strong class="n">1</strong> Скачай <a href="downloads/GlossReader-Chrome-extension.zip" data-goatcounter-click="download-GlossReader-Chrome-extension.zip">GlossReader-Chrome-extension.zip</a> и распакуй. Получится папка: положи её туда, где она останется, например в «Документы». Chrome берёт расширение из этой папки, удалять её нельзя.</p></article>
+      <article class="step"><p><strong class="n">2</strong> В Chrome открой адрес <code>chrome://extensions</code> и включи справа вверху «Режим разработчика».</p></article>
+      <article class="step"><p><strong class="n">3</strong> Нажми «Загрузить распакованное» и выбери распакованную папку. Чтобы значок был под рукой, закрепи его: значок пазла справа от адресной строки → булавка у GlossReader.</p></article>
+      <article class="step"><p><strong class="n">4</strong> На странице нажми значок GlossReader или <code>Alt+Shift+G</code> — слова подсветятся. Какие уровни подсвечивать и на каких сайтах включать сразу, задаётся в параметрах расширения (правый клик по значку → «Параметры»).</p></article>
+      <article class="step"><p><strong class="n">5</strong> По желанию, если на компьютере стоит GlossReader: Настройки → «Расширение для браузера» → «Подключить браузер». Тогда «Знаю» общее с программой, слова из браузера попадают в книгу «Из браузера», а в карточке слова работает «AI-разбор» предложения (нужен GlossReader 2.0.58 или новее).</p></article>
+    </div>
+    <p class="fine">Без программы расширение тоже работает: слова хранятся в браузере, в параметрах их можно сохранить в файл и загрузить обратно. Связь с программой проверена на Mac; в Windows-версии кнопка подключения есть, но там её работу ещё не проверяли. Само расширение ничего не отправляет в интернет; «AI-разбор» отправляет одно предложение через программу выбранному тобой ИИ-сервису. Не подсвечиваются Google Документы, PDF, открытые в самом Chrome, и текст на картинках.</p>
+    <p class="fine">Как обновить: скачай архив заново, замени им старую папку и на <code>chrome://extensions</code> нажми у GlossReader стрелку «Обновить».</p>
+
     <h2>Субтитры</h2>
-    <p>В библиотеке есть «+ Субтитры». Нужен готовый файл .vtt, не ролик. Если у файла другой формат, например .srt, его можно превратить в .vtt любым онлайн-конвертером.</p>
+    <p>В библиотеке есть «+ Субтитры». Нужен готовый файл субтитров .srt или .vtt, не сам ролик. Текст субтитров можно и просто вставить целиком в «Новый текст»: таймкоды уберутся сами.</p>
     <p>Где взять субтитры: у самого видеосервиса, если он разрешает их скачивать. Для YouTube существует программа с открытым кодом <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>; как ею пользоваться, написано в её документации, и применять её стоит только там, где это допускают правила сервиса и автора ролика. Готовые субтитры к популярным фильмам и мультфильмам можно поискать в интернете: на разных сайтах их выкладывают сами пользователи, и не всё там можно свободно скачивать. Читайте условия сайта и помните об авторских правах.</p>
 
     <h2>Караоке по аудиокниге</h2>
@@ -136,6 +149,7 @@ xattr -cr /Applications/GlossReaderEspanol.app</pre>
           <li><a href="guide.html">Как поставить</a></li>
           <li><a href="notes.html">Что нового</a></li>
           <li><a href="trainer.html">Тренажёр в Claude (MCP)</a></li>
+          <li><a href="guide.html#extension">Расширение для Chrome</a></li>
           <li><a href="support.html">Поддержка</a></li>
           <li><a href="data.html">Данные и лицензии</a></li>
           <li><a href="privacy.html">Политика конфиденциальности</a></li>
